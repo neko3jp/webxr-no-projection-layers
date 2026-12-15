@@ -2,7 +2,7 @@
 export const DEFAULTS = {
   enabled: true,
   sites: [
-    { site: 'xrift.net', on: true },
+    { site: 'xrift.net', on: false },
     { site: 'threejs.org', on: false },
     { site: 'hub.vroid.com', on: false },
     { site: 'cloud.vket.com', on: false }

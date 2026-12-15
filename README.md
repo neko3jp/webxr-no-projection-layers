@@ -1,8 +1,9 @@
 # WebXR Projection Layers Disabler
 
 指定したサイトでだけ WebXR Layers（Projection Layer）を無効化する Chrome 拡張機能です。
-初期設定では [XRift](https://xrift.net)（`xrift.net` とそのサブドメイン）が ON、次のサイトが OFF で登録されています。
+初期設定では次のサイトが OFF で登録されています。使いたいサイトを設定画面で ON にしてください。
 
+- [XRift](https://xrift.net)（`xrift.net`）
 - [three.js](https://threejs.org)（`threejs.org`）
 - [VRoid Hub](https://hub.vroid.com)（`hub.vroid.com`）
 - [Vket Cloud](https://cloud.vket.com)（`cloud.vket.com`）
@@ -44,7 +45,7 @@ Feature 'dom-overlay' is not supported for mode: immersive-vr
 1. 上のリンクから zip をダウンロードして展開する
 2. `chrome://extensions` を開き、右上の「デベロッパーモード」をオンにする
 3. 「パッケージ化されていない拡張機能を読み込む」で、展開したフォルダ（`manifest.json` があるフォルダ）を選ぶ
-4. 対象サイトのタブを再読み込みする
+4. 設定画面で使いたいサイトを ON にし、そのタブを再読み込みする
 
 DevTools のコンソールに `[WebXR no-layers] WebXR projection layers disabled` と出ていれば動作しています。
 
@@ -55,7 +56,7 @@ DevTools のコンソールに `[WebXR no-layers] WebXR projection layers disabl
 - **サイトごとの ON / OFF**：登録サイトのチェックで切り替えます。チェックが入っているサイトだけが対象です。
 - **サイトの追加・削除**：`https://hub.vroid.com/` のような URL を貼り付けると、ドメイン部分（`hub.vroid.com`）だけを取り出して登録します。`example.com` のようにドメインを書くと、サブドメインも含めて対象になります。`https://vr.example.com/*` のような[マッチパターン](https://developer.chrome.com/docs/extensions/develop/concepts/match-patterns)でも指定できます。追加時にそのサイトへのアクセス許可を求めます。
 - **全体の有効 / 無効**：オフにするとどのサイトでも何もしません（アイコンに `OFF` と表示）。
-- **初期状態に戻す**：登録サイトを `xrift.net`（ON）と `threejs.org`・`hub.vroid.com`・`cloud.vket.com`（OFF）だけに戻します。
+- **初期状態に戻す**：登録サイトを `xrift.net`・`threejs.org`・`hub.vroid.com`・`cloud.vket.com`（すべて OFF）だけに戻します。
 
 変更後は対象タブを再読み込みしてください。
 
