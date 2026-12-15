@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>WebXR Projection Layers Disabler</title>
+<style>
+  body { font: 14px/1.6 system-ui, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; color: #222; }
+  h1 { font-size: 20px; }
+  .warn { background: #fff4e5; border: 1px solid #f0b357; border-radius: 6px; padding: 10px 14px; }
+  ul#list { list-style: none; padding: 0; }
+  ul#list li { display: flex; gap: 8px; justify-content: space-between; align-items: center; padding: 6px 10px; border-bottom: 1px solid #eee; }
+  ul#list li.nop { color: #a00; }
+  form { display: flex; gap: 8px; }
+  input[type=text] { flex: 1; padding: 6px; }
+  button { padding: 4px 12px; cursor: pointer; }
+  #msg { color: #a00; min-height: 1.6em; }
+  small { color: #666; }
+</style>
+</head>
+<body>
+<h1>WebXR Projection Layers Disabler</h1>
+
+<p>指定したサイトでだけ、WebXR Layers（Projection Layer）をページから見えなくします。
+<code>chrome://flags/#webxr-projection-layers</code> を無効にしたのと近い状態を、サイト単位で作ります。</p>
+
+<div class="warn">
+<b>一時的な回避策として使ってください。</b><br>
+Virtual Desktop + SteamVR や Quest Link などの PCVR 環境で、VR 開始時に「応答していません」となる問題を回避できる場合があります。<br>
+その代わり、<b>WebXR + WebGPU で描画するサイトは動作しなくなります</b>（WebGPU での XR 描画は Layers を前提にしているため）。
+ほかに、Quad / Cylinder などのコンポジションレイヤーが使えない、Layers 前提の最適化（解像度・フォービエイテッド描画など）が効かず画質や負荷が変わる、といった影響があります。
+問題が直ったら、サイトの ON をはずすか、全体をオフにしてください。
+</div>
+
+<p><small>拡張機能の「エラー」に <code>Unsupported feature requested: mesh-detection</code> や
+<code>Feature 'dom-overlay' is not supported for mode: immersive-vr</code> などが記録されることがありますが、問題ありません。
+サイトが「使えたら使う」機能として要求したものに、PCVR が対応していないという Chrome の警告です。
+拡張機能なしでも同じ警告は出ており、この拡張機能が VR 開始処理を中継しているため、拡張機能側に記録されます。</small></p>
+
+<p><label><input type="checkbox" id="enabled"> 有効にする</label>
+<small>（変更後は対象タブを再読み込み）</small></p>
+
+<h2>登録サイト</h2>
+<p><small>チェックが入っているサイトだけが対象です。</small></p>
+<ul id="list"></ul>
+<form id="add">
+  <input type="text" id="site" placeholder="example.com や https://hub.vroid.com/ など">
+  <button>追加</button>
+</form>
+<p><small>URL を貼り付けると、ドメイン部分だけを取り出して登録します。ドメイン（例: <code>example.com</code>）はサブドメインも含みます。細かく指定したいときは
+<a href="https://developer.chrome.com/docs/extensions/develop/concepts/match-patterns" target="_blank">マッチパターン</a>で書けます。
+追加時にそのサイトへのアクセス許可を求めます。</small></p>
+<p id="msg"></p>
+<p><button id="reset" type="button">初期状態に戻す</button>
+<small>登録サイトを xrift.net（ON）と threejs.org・hub.vroid.com・cloud.vket.com（OFF）だけに戻し、全体を有効にします。</small></p>
+<script type="module" src="options.js"></script>
+</body>
+</html>
