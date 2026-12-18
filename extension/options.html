@@ -61,14 +61,14 @@ PC 側の描画がフレームに間に合っていない可能性がありま�
     <option value="0.5">50%</option>
   </select></label></p>
 <p><label><input type="checkbox" id="xrNoAA"> アンチエイリアスを切る</label></p>
-<p><label><input type="checkbox" id="xrForceClear"> VR 中は毎フレーム画面を消去する（ポストプロセスを使うワールド向け）</label><br>
+<p><label><input type="checkbox" id="xrForceClear"> VR 中は毎フレーム画面を消去する（ポストプロセスを使うワールド向け・既定で ON）</label><br>
 <small>画面全体にエフェクトをかけるワールドで、VR に入った瞬間の絵のまま固まり、一部に残像が残る場合に試してください。
 エフェクトが VR 中に画面の消去を止めたままにしているのを、VR の出力に描くときだけ元に戻します。
 画面を重ね描きしているサイトでは、一部が表示されなくなることがあります。</small></p>
 
 <p id="msg"></p>
 <p><button id="reset" type="button">初期状態に戻す</button>
-<small>登録サイトを xrift.net・threejs.org・hub.vroid.com・cloud.vket.com（すべて OFF）だけに戻し、全体を有効にし、描画負荷の設定も既定（100%・アンチエイリアスあり・消去の強制なし）に戻します。</small></p>
+<small>登録サイトを xrift.net・threejs.org・hub.vroid.com・cloud.vket.com（すべて OFF）だけに戻し、全体を有効にし、描画負荷の設定も既定（100%・アンチエイリアスあり・消去の強制あり）に戻します。</small></p>
 <script type="module" src="options.js"></script>
 </body>
 </html>
