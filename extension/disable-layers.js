@@ -97,6 +97,10 @@
   //     深度が消えず、入った瞬間の絵のまま固まる・残像が出ることがある。
   //     three.js の開発者ツール用フック（__THREE_DEVTOOLS__）でレンダラーを受け取り、
   //     VR の出力先へ描くときだけ autoClear を true にする。
+  //     消去するのは「VR の 1 フレームで最初に VR の出力へ描くとき」だけにする。
+  //     同じフレームで後から重ね描きする処理（オーバーレイ表示など）は消さない。
+  let xrFrameNo = 0;        // VR の描画フレーム番号（7) で数える）
+  let clearedFrameNo = -1;  // 最後に消去を強制したフレーム
   try {
     let hook = globalThis.__THREE_DEVTOOLS__;
     if (!hook) {
@@ -113,16 +117,20 @@
       const origRender = r.render;
       let warned = false;
       r.render = function (scene, camera) {
-        if (readConfig().xrForceClear && this.xr && this.xr.isPresenting && !this.autoClear) {
+        if (this.xr && this.xr.isPresenting) {
           const rt = this.getRenderTarget();
-          if (!rt || rt.isXRRenderTarget) {
-            if (!warned) {
-              warned = true;
-              console.info(TAG, 'VR 中に autoClear が false だったため、描画前の消去を強制します');
+          // このフレームで最初に VR の出力へ描く呼び出しかどうか
+          if ((!rt || rt.isXRRenderTarget) && clearedFrameNo !== xrFrameNo) {
+            clearedFrameNo = xrFrameNo;
+            if (!this.autoClear && readConfig().xrForceClear) {
+              if (!warned) {
+                warned = true;
+                console.info(TAG, 'VR 中に autoClear が false だったため、描画前の消去を強制します');
+              }
+              this.autoClear = true;
+              try { return origRender.call(this, scene, camera); }
+              finally { this.autoClear = false; }
             }
-            this.autoClear = true;
-            try { return origRender.call(this, scene, camera); }
-            finally { this.autoClear = false; }
           }
         }
         return origRender.call(this, scene, camera);
@@ -165,6 +173,7 @@
       }
       return origRAF.call(this, (time, frame) => {
         s.frames++;
+        xrFrameNo++;
         try {
           return cb(time, frame);
         } catch (e) {
