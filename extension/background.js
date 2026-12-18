@@ -1,4 +1,4 @@
-import { getState, toMatches } from './sites.js';
+import { addNewDefaults, getState, toMatches } from './sites.js';
 
 const SCRIPT_ID = 'disable-projection-layers';
 const CONFIG_ID = 'disable-projection-layers-config';
@@ -39,7 +39,10 @@ async function sync() {
   chrome.action.setBadgeText({ text: enabled ? '' : 'OFF' });
 }
 
-chrome.runtime.onInstalled.addListener(sync);
+chrome.runtime.onInstalled.addListener(async () => {
+  await addNewDefaults().catch(() => {});
+  sync();
+});
 chrome.runtime.onStartup.addListener(sync);
 chrome.storage.onChanged.addListener(sync);
 chrome.permissions.onAdded.addListener(sync);

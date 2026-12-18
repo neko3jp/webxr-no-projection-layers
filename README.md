@@ -7,6 +7,9 @@
 - [three.js](https://threejs.org)（`threejs.org`）
 - [VRoid Hub](https://hub.vroid.com)（`hub.vroid.com`）
 - [Vket Cloud](https://cloud.vket.com)（`cloud.vket.com`）
+- [Moon Rider](https://moonrider.xyz)（`moonrider.xyz`）
+
+以前の版から更新した場合も、`moonrider.xyz` は OFF のまま一覧に追加されます（一度削除すれば、その後は追加されません）。
 
 ## ダウンロード
 
@@ -58,7 +61,7 @@ DevTools のコンソールに `[WebXR no-layers] WebXR projection layers disabl
 - **全体の有効 / 無効**：オフにするとどのサイトでも何もしません（アイコンに `OFF` と表示）。
 - **描画負荷を下げる（実験的）**：VR の描画解像度（100% / 85% / 70% / 50%）と、アンチエイリアスのオン・オフを選べます。Layers を無効にしても、VR に入った直後の画面のまま固まる・頭を動かしても絵が追従しない・残像が残る場合は、PC 側の描画がフレームに間に合っていない可能性があり、これで改善することがあります。ON にしているサイトすべてに適用されます。
 - **VR 中は毎フレーム画面を消去する**（既定で ON）：画面全体にエフェクト（ポストプロセス）をかけるワールドで、VR に入った瞬間の絵のまま固まり、一部に残像が残る場合に試してください。エフェクトの仕組みが VR 中に画面の消去を止めたままにしていることがあり、各フレームで VR の出力に最初に描くときだけ元に戻します。同じフレームで後から重ね描きする表示（オーバーレイなど）は消しません。
-- **初期状態に戻す**：登録サイトを `xrift.net`・`threejs.org`・`hub.vroid.com`・`cloud.vket.com`（すべて OFF）だけに戻し、描画負荷の設定も既定に戻します。
+- **初期状態に戻す**：登録サイトを `xrift.net`・`threejs.org`・`hub.vroid.com`・`cloud.vket.com`・`moonrider.xyz`（すべて OFF）だけに戻し、描画負荷の設定も既定に戻します。
 
 変更後は対象タブを再読み込みしてください。
 

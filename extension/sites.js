@@ -9,7 +9,8 @@ export const DEFAULTS = {
     { site: 'xrift.net', on: false },
     { site: 'threejs.org', on: false },
     { site: 'hub.vroid.com', on: false },
-    { site: 'cloud.vket.com', on: false }
+    { site: 'cloud.vket.com', on: false },
+    { site: 'moonrider.xyz', on: false }
   ]
 };
 const MATCH_RE = /^(\*|https?):\/\/(\*|\*\.[^/*]+|[^/*]+)\/.*$/;
@@ -46,6 +47,22 @@ export async function getState() {
   // 1.1.0 の形式（文字列の配列）からの移行
   st.sites = st.sites.map((s) => (typeof s === 'string' ? { site: s, on: true } : s));
   return st;
+}
+
+// 新しい版で既定に加えたサイトを、すでに設定を保存している人の一覧にも一度だけ足す
+// （一度足したものは、あとで削除されても足し直さない）
+const ADDED_LATER = ['moonrider.xyz'];
+export async function addNewDefaults() {
+  const { sites, seededSites = [] } = await chrome.storage.sync.get(['sites', 'seededSites']);
+  const todo = ADDED_LATER.filter((s) => !seededSites.includes(s));
+  if (!todo.length) return;
+  const set = { seededSites: [...seededSites, ...todo] };
+  if (Array.isArray(sites)) {
+    const have = new Set(sites.map((s) => (typeof s === 'string' ? s : s.site)));
+    const add = todo.filter((s) => !have.has(s)).map((site) => ({ site, on: false }));
+    if (add.length) set.sites = [...sites, ...add];
+  }
+  await chrome.storage.sync.set(set);
 }
 
 export const saveSites = (sites) => chrome.storage.sync.set({ sites });
