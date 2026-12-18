@@ -1,6 +1,10 @@
 // サイト指定 → マッチパターンへの変換と設定の読み書き（background と options で共用）
 export const DEFAULTS = {
   enabled: true,
+  // VR の描画負荷を下げる設定（XRWebGLLayer に適用）
+  xrScale: 1,
+  xrNoAA: false,
+  xrForceClear: false,
   sites: [
     { site: 'xrift.net', on: false },
     { site: 'threejs.org', on: false },

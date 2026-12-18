@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WebXR Projection Layers Disabler",
-  "version": "1.3.1",
+  "version": "1.5.0",
   "description": "指定したサイトだけで WebXR Layers (Projection Layer) を無効化します。PCVR で「応答していません」になる問題の一時的な回避用。",
   "minimum_chrome_version": "111",
   "permissions": [

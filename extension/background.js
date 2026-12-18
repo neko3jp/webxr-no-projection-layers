@@ -1,6 +1,7 @@
 import { getState, toMatches } from './sites.js';
 
 const SCRIPT_ID = 'disable-projection-layers';
+const CONFIG_ID = 'disable-projection-layers-config';
 
 async function sync() {
   const { sites, enabled } = await getState();
@@ -11,9 +12,21 @@ async function sync() {
     // 権限があるパターンだけ登録する
     if (await chrome.permissions.contains({ origins: m })) matches.push(...m);
   }
-  await chrome.scripting.unregisterContentScripts({ ids: [SCRIPT_ID] }).catch(() => {});
+  // 登録済みのものだけ外す（存在しない id を渡すと全体が失敗するため）
+  const ids = (await chrome.scripting.getRegisteredContentScripts())
+    .map((s) => s.id).filter((id) => id === CONFIG_ID || id === SCRIPT_ID);
+  if (ids.length) await chrome.scripting.unregisterContentScripts({ ids }).catch(() => {});
   if (enabled && matches.length) {
     await chrome.scripting.registerContentScripts([{
+      // 設定値をページ側（MAIN world）へ渡す
+      id: CONFIG_ID,
+      js: ['config.js'],
+      matches,
+      runAt: 'document_start',
+      allFrames: true,
+      world: 'ISOLATED',
+      persistAcrossSessions: true
+    }, {
       id: SCRIPT_ID,
       js: ['disable-layers.js'],
       matches,

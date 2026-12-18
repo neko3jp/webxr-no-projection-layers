@@ -6,8 +6,12 @@ const hasPerm = (m) => chrome.permissions.contains({ origins: m });
 const askPerm = (m) => chrome.permissions.request({ origins: m }).catch(() => false);
 
 async function render() {
-  const { sites, enabled } = await getState();
+  const { sites, enabled, xrScale, xrNoAA, xrForceClear } = await getState();
   $('enabled').checked = enabled;
+  $('xrScale').value = String(xrScale);
+  if ($('xrScale').selectedIndex < 0) $('xrScale').value = '1';
+  $('xrNoAA').checked = xrNoAA;
+  $('xrForceClear').checked = xrForceClear;
   const list = $('list');
   list.replaceChildren();
   for (const [i, { site, on }] of sites.entries()) {
@@ -93,4 +97,7 @@ $('reset').onclick = async () => {
 };
 
 $('enabled').onchange = (e) => chrome.storage.sync.set({ enabled: e.target.checked });
+$('xrScale').onchange = (e) => chrome.storage.sync.set({ xrScale: Number(e.target.value) });
+$('xrNoAA').onchange = (e) => chrome.storage.sync.set({ xrNoAA: e.target.checked });
+$('xrForceClear').onchange = (e) => chrome.storage.sync.set({ xrForceClear: e.target.checked });
 render();
